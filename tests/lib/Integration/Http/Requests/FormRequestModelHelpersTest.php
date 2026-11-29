@@ -9,17 +9,20 @@
 
 declare(strict_types=1);
 
-namespace LaravelJsonApi\Laravel\Tests\Acceptance;
+namespace LaravelJsonApi\Laravel\Tests\Integration\Http\Requests;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Http\FormRequest as BaseFormRequest;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use LaravelJsonApi\Laravel\Http\Requests\ResourceQuery;
 use LaravelJsonApi\Laravel\Http\Requests\ResourceRequest;
+use LaravelJsonApi\Laravel\Tests\Integration\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class FormRequestModelHelpersTest extends TestCase
 {
+    use DatabaseMigrations;
 
     /**
      * @return void
@@ -31,6 +34,9 @@ class FormRequestModelHelpersTest extends TestCase
         if (!method_exists(BaseFormRequest::class, 'modelOrFail')) {
             $this->markTestSkipped('Laravel only provides the form request model helpers from 13.44.');
         }
+
+        $this->loadLaravelMigrations();
+        $this->loadMigrationsFrom(__DIR__ . '/../../../../dummy/database/migrations');
     }
 
     /**
