@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file. This projec
 
 ## Unreleased
 
+## [5.3.1] - 2026-12-02
+
+### Fixed
+
+- [#333](https://github.com/laravel-json-api/laravel/pull/333) support form request model helpers added in laravel 13.44.
+
 ## [5.3.0] - 2026-07-12
 
 ### Fixed
